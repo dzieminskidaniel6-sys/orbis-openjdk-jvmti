@@ -1,6 +1,8 @@
 # Experimental Java instrumentation build for Orbis
 
-Status: isolated feature branch `exp/jvmti-java-instrument`; not merged, not published, and not tested on a PS4.
+Status: isolated feature branch on the validation fork `dzieminskidaniel6-sys/orbis-openjdk-jvmti`; not merged upstream, not published, and not tested on a PS4.
+
+The downstream objective is a newer Cyrene Launcher version where Ely.by online play actually works. This experiment only supplies a candidate runtime; it is not proof of online play.
 
 ## Motivation
 
@@ -12,7 +14,7 @@ Cyrene's Ely.by integration uses Authlib Injector as documented by Ely.by. Authl
 - Add `java.instrument` to each exported `RUNTIME_MODULES` image.
 - Include the corresponding `libinstrument` native module (`instrument`) in the reviewed Orbis server native module profile so it is audited, linked, exported, and checked with the rest of the runtime.
 - Update all affected `versions.lock.json` SHA-256 records.
-- Add a static test that asserts the configure profiles, module images, and native module profile stay aligned. Existing runtime-image and native-package checks then validate the generated outputs during a hosted build.
+- Add a static test that asserts the configure profiles, module images, and native module profile stay aligned, and that every locked export input still matches its SHA-256 record. Existing runtime-image and native-package checks then validate the generated outputs during a hosted build.
 
 ## Safety boundary
 
@@ -24,7 +26,9 @@ This experiment does not yet establish:
 4. that an Authlib Injector premain agent starts successfully under JNI on PS4; or
 5. that Ely.by session authentication and Minecraft launch work on the owner's CUH-1216B.
 
-Do not publish to the rolling `download` release from this branch. The runtime workflow is dispatched with `publish=false`; any artifacts are experimental and only establish host build/module evidence. The default launcher runtime release remains unchanged.
+Do not publish to the rolling `download` release from this branch. The validation fork's workflow is dispatched with `publish=false`; its fork default branch only received a harmless workflow-registration comment so GitHub Actions would list the workflow. Any artifacts are experimental and only establish host build/module evidence. The upstream and default launcher runtime releases remain unchanged.
+
+Hosted validation: https://github.com/dzieminskidaniel6-sys/orbis-openjdk-jvmti/actions/runs/50479493949
 
 ## Planned validation
 
