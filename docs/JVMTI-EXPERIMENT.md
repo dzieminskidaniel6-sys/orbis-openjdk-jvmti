@@ -12,7 +12,7 @@ Cyrene's Ely.by integration uses Authlib Injector as documented by Ely.by. Authl
 
 - Enable the OpenJDK `jvmti` feature in all three version-specific `build.py` configure profiles (and the JDK 25 manual configure helper).
 - Add `java.instrument` to each exported `RUNTIME_MODULES` image.
-- Include the corresponding `libinstrument` native module (`instrument`) in the reviewed Orbis server native module profile so it is audited, linked, exported, and checked with the rest of the runtime.
+- Include the corresponding `libinstrument` native module (`instrument`) in the reviewed Orbis server native module profile so it is audited, linked, exported, and checked with the rest of the runtime. Upstream `libinstrument` also uses `JLI_ManifestIterate`, so the Orbis link table embeds libjli objects in that PRX rather than leaving an unresolved external dependency.
 - Update all affected `versions.lock.json` SHA-256 records.
 - Add a static test that asserts the configure profiles, module images, and native module profile stay aligned, and that every locked export input still matches its SHA-256 record. Existing runtime-image and native-package checks then validate the generated outputs during a hosted build.
 

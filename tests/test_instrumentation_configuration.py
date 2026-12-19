@@ -31,6 +31,19 @@ class InstrumentationConfigurationTests(unittest.TestCase):
         self.assertIn('jvmti', configure_25)
         self.assertNotIn('-jvmti', configure_25)
 
+    def test_native_link_order_includes_instrument_with_jli_objects(self):
+        for version in ('17', '21', '25'):
+            builder = (ROOT / f'versions/{version}/orbis-export/tools/build_native_modules.py').read_text()
+            with self.subTest(version=version):
+                self.assertIn("('instrument', ['java', 'jvm'])", builder)
+                self.assertLess(builder.index("('java', ['jvm'])"),
+                                builder.index("('instrument', ['java', 'jvm'])"))
+                self.assertLess(builder.index("('instrument', ['java', 'jvm'])"),
+                                builder.index("('net', ['java', 'jvm'])"))
+                self.assertIn("elif name == 'instrument':", builder)
+                self.assertIn("support/native/java.instrument", builder)
+                self.assertIn("support/native/java.base/libjli", builder)
+
     def test_locked_export_inputs_match_their_sha256_records(self):
         lock = json.loads((ROOT / 'versions.lock.json').read_text())
         for version, spec in lock['versions'].items():

@@ -49,6 +49,9 @@ run([sdk/'bin/orbis-clang', '--target=x86_64-pc-freebsd12-elf', '-fPIC',
 base_modules = [
         ('jvm', []),
         ('java', ['jvm']),
+        # libinstrument's JarFacade calls JLI_ManifestIterate. Its JLI objects are
+        # linked into this PRX below, leaving JNI/JVMTI providers external.
+        ('instrument', ['java', 'jvm']),
         # libjava references JVM_FindLibraryEntry, so create-fself must see
         # libjava before libjvm.  The last matching dependency owns the NID;
         # putting libjvm last keeps JVM_* imports bound to the JVM PRX while
@@ -124,6 +127,8 @@ for name, deps in modules:
             module_base = jdk.parent / 'support/native/jdk.management'
         elif name == 'jaas':
             module_base = jdk.parent / 'support/native/jdk.security.auth'
+        elif name == 'instrument':
+            module_base = jdk.parent / 'support/native/java.instrument'
         else:
             module_base = base
         records = list((module_base/f'lib{name}').glob('*_link.cmdline'))
@@ -131,6 +136,14 @@ for name, deps in modules:
             raise RuntimeError(f'Expected one recorded link command for {name}: {records}')
         args = shlex.split(records[0].read_text())
         objs = recorded_objects(args, jdk.parent)
+        if name == 'instrument':
+            # Upstream libinstrument uses JLI_ManifestIterate from libjli. The
+            # runtime has no exported libjli PRX, so compile its reviewed Orbis
+            # objects into this agent module instead of leaving a vague import.
+            jli_records = list((jdk.parent/'support/native/java.base/libjli').glob('*_link.cmdline'))
+            if len(jli_records) != 1:
+                raise RuntimeError(f'Expected one recorded link command for libjli: {jli_records}')
+            objs.extend(recorded_objects(shlex.split(jli_records[0].read_text()), jdk.parent))
         if name in ('management', 'management_ext'):
             # create-fself considers undefined symbols in dependency ELFs
             # when assigning NIDs.  libjava and libmanagement both mention

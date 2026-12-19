@@ -298,7 +298,7 @@
         },
         "orbis-export/tools/build_native_modules.py": {
           "file": "versions/17/orbis-export/tools/build_native_modules.py",
-          "sha256": "22f9e8fa85e392ac1518fea4099dcb1aa1a9892a0f4eb40c9c8c39575a8b103d"
+          "sha256": "305b6c170959b2773dbd5c8267c16ea0bfc09b61bbe88af70ebb8d30f82613df"
         },
         "orbis-export/tools/check_native_package.py": {
           "file": "common/orbis-export/tools/check_native_package.py",
@@ -660,7 +660,7 @@
         },
         "orbis-export/tools/build_native_modules.py": {
           "file": "versions/21/orbis-export/tools/build_native_modules.py",
-          "sha256": "1a7dd5e516c82e6710e60bd4ba411dd9ae5d0dacd8e6023ca5939d288af34ff4"
+          "sha256": "a4d4a6f9b0384a5df24e25af307508babce5158797c22e4a7b30ea2f8741f3f2"
         },
         "orbis-export/tools/check_native_package.py": {
           "file": "common/orbis-export/tools/check_native_package.py",
@@ -1026,7 +1026,7 @@
         },
         "orbis-export/tools/build_native_modules.py": {
           "file": "versions/25/orbis-export/tools/build_native_modules.py",
-          "sha256": "28f487056a3491a46230e8e17c73580c77ae5e39898a294b98650ef4c63748d2"
+          "sha256": "6f4e4657ff2292abeb06273cce128e8caf4ddbd9ca6ae16494acb737f74ed9cf"
         },
         "orbis-export/tools/check_native_package.py": {
           "file": "common/orbis-export/tools/check_native_package.py",
