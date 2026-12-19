@@ -74,9 +74,9 @@ def prepare(version, seed):
 
 def configure(source, version, boot, sdk, toolchain, jobs):
     features = ('cds,compiler2,serialgc,services,vm-structs,epsilongc,-g1gc,-jfr,-jni-check,'
-                '-jvmci,-jvmti,management,nmt,parallelgc,-shenandoahgc,-zgc' if version == '17' else
+                '-jvmci,jvmti,management,nmt,parallelgc,-shenandoahgc,-zgc' if version == '17' else
                 'cds,compiler1,compiler2,serialgc,parallelgc,epsilongc,services,vm-structs,management,'
-                '-g1gc,-jfr,-jni-check,-jvmci,-jvmti,-shenandoahgc,-zgc')
+                '-g1gc,-jfr,-jni-check,-jvmci,jvmti,-shenandoahgc,-zgc')
     args = ['bash', 'configure', '--openjdk-target=x86_64-unknown-orbis',
             '--with-toolchain-type=clang', '--with-toolchain-path=' + str(sdk / 'bin'),
             '--with-sysroot=' + str(toolchain),

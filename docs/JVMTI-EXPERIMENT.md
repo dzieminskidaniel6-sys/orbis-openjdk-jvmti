@@ -1,0 +1,34 @@
+# Experimental Java instrumentation build for Orbis
+
+Status: isolated feature branch `exp/jvmti-java-instrument`; not merged, not published, and not tested on a PS4.
+
+## Motivation
+
+Cyrene's Ely.by integration uses Authlib Injector as documented by Ely.by. Authlib Injector is a Java agent. The existing Orbis JDK 17/21/25 builds explicitly disabled JVM TI (`-jvmti`) and their runtime images did not include `java.instrument`; changing only the module manifest is not a solution.
+
+## Experimental build changes
+
+- Enable the OpenJDK `jvmti` feature in all three version-specific `build.py` configure profiles (and the JDK 25 manual configure helper).
+- Add `java.instrument` to each exported `RUNTIME_MODULES` image.
+- Include the corresponding `libinstrument` native module (`instrument`) in the reviewed Orbis server native module profile so it is audited, linked, exported, and checked with the rest of the runtime.
+- Update all affected `versions.lock.json` SHA-256 records.
+- Add a static test that asserts the configure profiles, module images, and native module profile stay aligned. Existing runtime-image and native-package checks then validate the generated outputs during a hosted build.
+
+## Safety boundary
+
+This experiment does not yet establish:
+
+1. that the Orbis HotSpot port can compile and link with JVM TI enabled;
+2. that `libinstrument` has only supported Orbis imports or initializes correctly;
+3. that `java.instrument` is present and loadable in the generated image;
+4. that an Authlib Injector premain agent starts successfully under JNI on PS4; or
+5. that Ely.by session authentication and Minecraft launch work on the owner's CUH-1216B.
+
+Do not publish to the rolling `download` release from this branch. The runtime workflow is dispatched with `publish=false`; any artifacts are experimental and only establish host build/module evidence. The default launcher runtime release remains unchanged.
+
+## Planned validation
+
+- Run host `tests/` and lock-file checks.
+- Build the Orbis Java 17/21/25 matrix on GitHub Actions with the pinned SDKs/boot JDKs.
+- Inspect module and native import audits and each generated `release`/module inventory for `java.instrument` and `instrument`.
+- If successful, add a small Orbis JVM smoke probe using a test Java agent whose `premain` records a non-secret marker, then run that PKG on the target PS4 before proposing any launcher runtime update.

@@ -12,7 +12,7 @@ bash configure \
  --with-extra-cxxflags='--target=x86_64-pc-freebsd12-elf -isystem /home/wonder/PS4Toolchain/include/c++/v1 -isystem /home/wonder/PS4Toolchain/include -isystem /home/wonder/ps4-payload-sdk/target/include -B/home/wonder/PS4Toolchain/lib -nostdlib -nostdlib++' \
  --with-extra-ldflags='--target=x86_64-pc-freebsd12-elf -L/home/wonder/PS4Toolchain/lib -B/home/wonder/PS4Toolchain/lib -nostdlib' \
  --with-jvm-variants=server \
- --with-jvm-features=cds,compiler1,compiler2,serialgc,parallelgc,epsilongc,services,vm-structs,management,-g1gc,-jfr,-jni-check,-jvmci,-jvmti,-shenandoahgc,-zgc \
+ --with-jvm-features=cds,compiler1,compiler2,serialgc,parallelgc,epsilongc,services,vm-structs,management,-g1gc,-jfr,-jni-check,-jvmci,jvmti,-shenandoahgc,-zgc \
  --with-debug-level=release --disable-warnings-as-errors \
  --with-native-debug-symbols=internal \
  --enable-headless-only --with-freetype=bundled --with-zlib=bundled \

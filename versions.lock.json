@@ -18,7 +18,7 @@
         },
         "orbis-export/Makefile": {
           "file": "versions/17/orbis-export/Makefile",
-          "sha256": "8c219f7cb47dc3e28d70abecf598dd4db6c927a4abd6c1f6156b03ea6e9cfe41"
+          "sha256": "0ee67ee17e065e83b058411cd785117fe63a72239cc0c424992a8e7b8f102980"
         },
         "orbis-export/README.md": {
           "file": "versions/17/orbis-export/README.md",
@@ -318,7 +318,7 @@
         },
         "orbis-export/tools/orbis_native_modules.py": {
           "file": "common/orbis-export/tools/orbis_native_modules.py",
-          "sha256": "401d14a68757d6f3f896e457584d64d25fc207306f1adf8088642012feaae8bd"
+          "sha256": "a7a6402a2d42220259f42307adf607c491000831b2631046cb6fb65d30d242a6"
         },
         "orbis-export/tools/orbis_native_policy.json": {
           "file": "common/orbis-export/tools/orbis_native_policy.json",
@@ -372,7 +372,7 @@
         },
         "orbis-export/Makefile": {
           "file": "versions/21/orbis-export/Makefile",
-          "sha256": "565a9024970a31ce087bbce24dae48c8b9ab5d00090e65914013030a8d9f85aa"
+          "sha256": "416752136d59250549d6dddfe8e9903425c3a6acf62f53abf173a54d586c4c1f"
         },
         "orbis-export/README.md": {
           "file": "versions/21/orbis-export/README.md",
@@ -680,7 +680,7 @@
         },
         "orbis-export/tools/orbis_native_modules.py": {
           "file": "common/orbis-export/tools/orbis_native_modules.py",
-          "sha256": "401d14a68757d6f3f896e457584d64d25fc207306f1adf8088642012feaae8bd"
+          "sha256": "a7a6402a2d42220259f42307adf607c491000831b2631046cb6fb65d30d242a6"
         },
         "orbis-export/tools/orbis_native_policy.json": {
           "file": "common/orbis-export/tools/orbis_native_policy.json",
@@ -734,7 +734,7 @@
         },
         "orbis-export/Makefile": {
           "file": "versions/25/orbis-export/Makefile",
-          "sha256": "fa8310fa3ea3ccf2dc51b85921843a19f407836f478c1fb52e1271fc4472c761"
+          "sha256": "78af688e0db1d6c0dd5c19ab0e3093e7d6cfd31d9e49625bb2e8254be18dbfd8"
         },
         "orbis-export/README.md": {
           "file": "versions/25/orbis-export/README.md",
@@ -742,7 +742,7 @@
         },
         "orbis-export/configure-orbis.sh": {
           "file": "versions/25/orbis-export/configure-orbis.sh",
-          "sha256": "e9e19de23e914491f0770f582941c140ed313758489bd07a1edd5821066a18ea"
+          "sha256": "0fde1eb8b1688962545aaa45adf28309b6dcefbf717eb11898b35a0c3b08deb9"
         },
         "orbis-export/runtime-data/desktop/fonts/DejaVuSans.ttf": {
           "file": "common/orbis-export/runtime-data/desktop/fonts/DejaVuSans.ttf",
@@ -1046,7 +1046,7 @@
         },
         "orbis-export/tools/orbis_native_modules.py": {
           "file": "common/orbis-export/tools/orbis_native_modules.py",
-          "sha256": "401d14a68757d6f3f896e457584d64d25fc207306f1adf8088642012feaae8bd"
+          "sha256": "a7a6402a2d42220259f42307adf607c491000831b2631046cb6fb65d30d242a6"
         },
         "orbis-export/tools/orbis_native_policy.json": {
           "file": "common/orbis-export/tools/orbis_native_policy.json",

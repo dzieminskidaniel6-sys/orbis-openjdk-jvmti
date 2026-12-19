@@ -1,7 +1,7 @@
 """Reviewed Orbis runtime native profiles, in provider-first build order."""
 CAPABILITY_SCHEMA = 1
 DESKTOP_CAPABILITY = 'software-desktop'
-SERVER_MODULES = ('java', 'net', 'nio', 'zip', 'verify', 'jimage',
+SERVER_MODULES = ('java', 'instrument', 'net', 'nio', 'zip', 'verify', 'jimage',
                   'management', 'management_ext', 'jaas')
 DESKTOP_MODULES = ('freetype', 'awt', 'awt_headless', 'fontmanager',
                    'javajpeg', 'lcms', 'mlib_image')
