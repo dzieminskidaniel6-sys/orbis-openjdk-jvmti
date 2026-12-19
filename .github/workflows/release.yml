@@ -3,9 +3,13 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Replace the rolling download release with these runtimes
+        description: Publish runtimes (rolling release only from default branch)
         default: false
         type: boolean
+      release_tag:
+        description: Optional isolated prerelease tag; does not replace rolling download
+        default: ''
+        type: string
   pull_request:
 permissions:
   contents: read
@@ -85,7 +89,7 @@ jobs:
   publish:
     needs: runtimes
     # Cyrene Launcher packages the latest release, so only the default branch publishes.
-    if: inputs.publish && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    if: inputs.publish && (github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || inputs.release_tag != '')
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -98,15 +102,21 @@ jobs:
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
         shell: bash
         run: |
           (cd dist && sha256sum ./*.tar.xz | sed 's# \./# #' > SHA256SUMS)
           cat dist/SHA256SUMS
-          # One rolling release, as AngelAuraMC's angelauramc-openjdk-build does: the download
-          # tag always points at the commit its current runtimes were built from.
-          if gh release view download --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release delete download --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes
+          if [ -n "$RELEASE_TAG" ]; then
+            gh release create "$RELEASE_TAG" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+              --title "Experimental Orbis JREs $RELEASE_TAG" \
+              --notes "Isolated JVMTI validation runtimes built from ${GITHUB_SHA}. This prerelease does not replace the rolling download release. java.instrument presence and PS4 agent/online behavior require separate validation."
+          else
+            # Only the default branch may replace the rolling download release.
+            if gh release view download --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+              gh release delete download --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes
+            fi
+            gh release create download dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
+              --title "Orbis JREs" \
+              --notes "Download centre for the Cyrene Launcher Java runtimes: OpenJDK 17, 21 and 25 for PS4/Orbis, built on GitHub-hosted Ubuntu from commit ${GITHUB_SHA} with the SDKs in toolchain.lock.json. Each archive holds one audited runtime with its build-provenance.json. Each publish replaces these files."
           fi
-          gh release create download dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
-            --title "Orbis JREs" \
-            --notes "Download centre for the Cyrene Launcher Java runtimes: OpenJDK 17, 21 and 25 for PS4/Orbis, built on GitHub-hosted Ubuntu from commit ${GITHUB_SHA} with the SDKs in toolchain.lock.json. Each archive holds one audited runtime with its build-provenance.json. Each publish replaces these files."
