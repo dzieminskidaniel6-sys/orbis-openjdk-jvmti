@@ -382,6 +382,16 @@
       "symbol": "close"
     },
     {
+      "classification": "deferred-unreachable",
+      "evidence": "HotSpot declares collector_func_load as a weak optional Forte/JVMTI class-load hook and null-guards the call in src/hotspot/share/prims/forte.cpp; no Orbis runtime supplies the callback, so the weak reference resolves to zero and is never invoked.",
+      "route": "deferred",
+      "source_globs": [
+        "src/hotspot/share/prims/forte.cpp"
+      ],
+      "subsystem": "jvmti-optional-hook",
+      "symbol": "collector_func_load"
+    },
+    {
       "classification": "direct-verified",
       "evidence": "OrbisJvmAbiProbe 0.1.12 semantic pass",
       "route": "direct",

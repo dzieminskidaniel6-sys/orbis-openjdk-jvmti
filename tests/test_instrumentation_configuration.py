@@ -43,6 +43,19 @@ class InstrumentationConfigurationTests(unittest.TestCase):
                 self.assertIn("elif name == 'instrument':", builder)
                 self.assertIn("support/native/java.instrument", builder)
                 self.assertIn("support/native/java.base/libjli", builder)
+                self.assertIn("'parse_manifest.o'", builder)
+                self.assertIn("'jli_util.o'", builder)
+                self.assertNotIn("java_md.o", builder)
+                self.assertNotIn("wildcard.o", builder)
+
+    def test_jvmti_weak_hook_is_explicitly_classified(self):
+        policy = json.loads((ROOT / 'common/orbis-export/tools/orbis_native_policy.json').read_text())
+        entry = {item['symbol']: item for item in policy['operations']}['collector_func_load']
+        self.assertEqual(entry['classification'], 'deferred-unreachable')
+        self.assertEqual(entry['route'], 'deferred')
+        self.assertIn('weak', entry['evidence'].lower())
+        self.assertIn('null-guard', entry['evidence'].lower())
+        self.assertIn('src/hotspot/share/prims/forte.cpp', entry['source_globs'])
 
     def test_locked_export_inputs_match_their_sha256_records(self):
         lock = json.loads((ROOT / 'versions.lock.json').read_text())

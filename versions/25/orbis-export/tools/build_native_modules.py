@@ -148,15 +148,21 @@ for name, deps in modules:
         args = shlex.split(records[0].read_text())
         objs = recorded_objects(args, jdk.parent)
         if name == 'instrument':
-            # Upstream libinstrument uses JLI_ManifestIterate from libjli. The
-            # runtime has no exported libjli PRX, so compile its reviewed Orbis
-            # objects into this agent module instead of leaving a vague import.
+            # JarFacade needs JLI_ManifestIterate. Link only parse_manifest, its
+            # allocator helpers and zlib; the platform launcher object would
+            # drag in unused re-exec, access and guard-page paths instead.
             jli_base = jdk.parent/'support/native/java.base/libjli'
             jli_records = [path for pattern in ('*_link.cmdline', '*_run_ld.cmdline')
                            for path in jli_base.glob(pattern)]
             if len(jli_records) != 1:
                 raise RuntimeError(f'Expected one recorded link command for libjli: {jli_records}')
-            objs.extend(recorded_objects(shlex.split(jli_records[0].read_text()), jdk.parent))
+            needed = {'parse_manifest.o', 'jli_util.o', 'inflate.o', 'inftrees.o',
+                      'inffast.o', 'zadler32.o', 'zcrc32.o', 'zutil.o'}
+            jli_objects = [path for path in recorded_objects(shlex.split(jli_records[0].read_text()), jdk.parent)
+                           if path.name in needed]
+            if not {'parse_manifest.o', 'jli_util.o'} <= {path.name for path in jli_objects}:
+                raise RuntimeError('libjli manifest objects are missing from the recorded link')
+            objs.extend(jli_objects)
         if name in ('management', 'management_ext'):
             # create-fself considers undefined symbols in dependency ELFs
             # when assigning NIDs.  libjava and libmanagement both mention
