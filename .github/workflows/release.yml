@@ -1,4 +1,5 @@
 name: Build Orbis runtimes
+# Fork validation dispatches use publish=false so the rolling release is untouched.
 on:
   workflow_dispatch:
     inputs:
