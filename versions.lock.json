@@ -8,7 +8,7 @@
       "patches": [
         {
           "file": "patches/17/0001-orbis-port.patch",
-          "sha256": "786bd7bcbfa2a3f8f11dbf730c9049abb405a41900371e2d846685b209c0d5c6"
+          "sha256": "76ed99cfd0ba4f27ffe2e8d471066d18e75c8bed3778522411a5e5f80cf2dc38"
         }
       ],
       "export_files": {
@@ -362,7 +362,7 @@
       "patches": [
         {
           "file": "patches/21/0001-orbis-port.patch",
-          "sha256": "5349a1ce8d2155e275a644e1b794cd7ca79fc7de40eae0f529ac3c40fa778dee"
+          "sha256": "34ce61ee7e417ed25dc247ea9f158f950a74d8347b268a8d1cedc9e05e828225"
         }
       ],
       "export_files": {
@@ -724,7 +724,7 @@
       "patches": [
         {
           "file": "patches/25/0001-orbis-port.patch",
-          "sha256": "21b432197f280dcd4535bf10047f307f3882f82e6cf2e00020747ea0ce4b202c"
+          "sha256": "d08651901a5c5beeca83dcd5ce64c41e6620ecc22292dd50615dfd56a63e1ef1"
         }
       ],
       "export_files": {

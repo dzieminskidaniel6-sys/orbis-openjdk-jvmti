@@ -17758,7 +17758,10 @@ index 308a1541c13..1d77d33ba99 100644
 diff --git a/src/hotspot/share/prims/forte.cpp b/src/hotspot/share/prims/forte.cpp
 --- a/src/hotspot/share/prims/forte.cpp
 +++ b/src/hotspot/share/prims/forte.cpp
-@@ -670,1 +670,1 @@
+@@ -668,4 +668,4 @@
+ // Because it is weakly bound, the calls become NOP's when the library
+ // isn't present.
 -#ifdef __APPLE__
 +#if defined(__APPLE__) || defined(ORBIS)
+ // XXXDARWIN: Link errors occur even when __attribute__((weak_import))
 
