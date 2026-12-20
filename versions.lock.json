@@ -8,7 +8,7 @@
       "patches": [
         {
           "file": "patches/17/0001-orbis-port.patch",
-          "sha256": "bffbe23c8af5dcb619b5307316e2e32395bb2181777dbf964b36a1843fc5adef"
+          "sha256": "786bd7bcbfa2a3f8f11dbf730c9049abb405a41900371e2d846685b209c0d5c6"
         }
       ],
       "export_files": {
@@ -322,7 +322,7 @@
         },
         "orbis-export/tools/orbis_native_policy.json": {
           "file": "common/orbis-export/tools/orbis_native_policy.json",
-          "sha256": "5a51a1d2b3e19b4efa8bf0e550aa230da378f3f693b1f07b694b2de23e98358b"
+          "sha256": "dd5785b5262de63d11b731c7d7174e5dd120ea2e19ba0748e56412067b143fd2"
         },
         "orbis-export/tools/orbis_prx_tls.c": {
           "file": "common/orbis-export/tools/orbis_prx_tls.c",
@@ -362,7 +362,7 @@
       "patches": [
         {
           "file": "patches/21/0001-orbis-port.patch",
-          "sha256": "97e227cc3e30195fb49a5d86476e3bcf98308c8408dfaf56a2a2277a3f94192c"
+          "sha256": "5349a1ce8d2155e275a644e1b794cd7ca79fc7de40eae0f529ac3c40fa778dee"
         }
       ],
       "export_files": {
@@ -684,7 +684,7 @@
         },
         "orbis-export/tools/orbis_native_policy.json": {
           "file": "common/orbis-export/tools/orbis_native_policy.json",
-          "sha256": "5a51a1d2b3e19b4efa8bf0e550aa230da378f3f693b1f07b694b2de23e98358b"
+          "sha256": "dd5785b5262de63d11b731c7d7174e5dd120ea2e19ba0748e56412067b143fd2"
         },
         "orbis-export/tools/orbis_prx_tls.c": {
           "file": "common/orbis-export/tools/orbis_prx_tls.c",
@@ -724,7 +724,7 @@
       "patches": [
         {
           "file": "patches/25/0001-orbis-port.patch",
-          "sha256": "2e2785e0417df4f91013a064e7d38fc703a7c2d0b58742898cc7e93a3e9bebfc"
+          "sha256": "21b432197f280dcd4535bf10047f307f3882f82e6cf2e00020747ea0ce4b202c"
         }
       ],
       "export_files": {
@@ -1050,7 +1050,7 @@
         },
         "orbis-export/tools/orbis_native_policy.json": {
           "file": "common/orbis-export/tools/orbis_native_policy.json",
-          "sha256": "5a51a1d2b3e19b4efa8bf0e550aa230da378f3f693b1f07b694b2de23e98358b"
+          "sha256": "dd5785b5262de63d11b731c7d7174e5dd120ea2e19ba0748e56412067b143fd2"
         },
         "orbis-export/tools/orbis_prx_tls.c": {
           "file": "common/orbis-export/tools/orbis_prx_tls.c",

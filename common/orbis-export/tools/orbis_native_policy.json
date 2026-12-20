@@ -383,7 +383,7 @@
     },
     {
       "classification": "deferred-unreachable",
-      "evidence": "HotSpot declares collector_func_load as a weak optional Forte/JVMTI class-load hook and null-guards the call in src/hotspot/share/prims/forte.cpp; no Orbis runtime supplies the callback, so the weak reference resolves to zero and is never invoked.",
+      "evidence": "The optional Forte collector hook is disabled in the Orbis build by the pinned port patch for src/hotspot/share/prims/forte.cpp. No call/import is emitted; Java instrumentation and JVMTI agents do not depend on the Forte profiling callback.",
       "route": "deferred",
       "source_globs": [
         "src/hotspot/share/prims/forte.cpp"

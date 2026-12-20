@@ -48,13 +48,16 @@ class InstrumentationConfigurationTests(unittest.TestCase):
                 self.assertNotIn("java_md.o", builder)
                 self.assertNotIn("wildcard.o", builder)
 
-    def test_jvmti_weak_hook_is_explicitly_classified(self):
+    def test_jvmti_weak_hook_is_disabled_on_orbis(self):
+        for version in ('17', '21', '25'):
+            patch = (ROOT / f'patches/{version}/0001-orbis-port.patch').read_text()
+            self.assertIn('defined(ORBIS)', patch, f'JDK {version} disables Forte hook on Orbis')
         policy = json.loads((ROOT / 'common/orbis-export/tools/orbis_native_policy.json').read_text())
         entry = {item['symbol']: item for item in policy['operations']}['collector_func_load']
         self.assertEqual(entry['classification'], 'deferred-unreachable')
         self.assertEqual(entry['route'], 'deferred')
-        self.assertIn('weak', entry['evidence'].lower())
-        self.assertIn('null-guard', entry['evidence'].lower())
+        self.assertIn('disabled', entry['evidence'].lower())
+        self.assertIn('no call/import', entry['evidence'].lower())
         self.assertIn('src/hotspot/share/prims/forte.cpp', entry['source_globs'])
 
     def test_locked_export_inputs_match_their_sha256_records(self):

@@ -18143,3 +18143,9 @@ index 00000000..8bacbc24
 +            missing.append(name)
 +assert not missing, 'Unresolved HotSpot methods:\n' + '\n'.join(missing)
 +print('PASS: linked Orbis VM has no unresolved HotSpot C++ methods')
+diff --git a/src/hotspot/share/prims/forte.cpp b/src/hotspot/share/prims/forte.cpp
+--- a/src/hotspot/share/prims/forte.cpp
++++ b/src/hotspot/share/prims/forte.cpp
+@@ -681,1 +681,1 @@
+-#if defined(__APPLE__) || defined(_AIX)
++#if defined(__APPLE__) || defined(_AIX) || defined(ORBIS)

@@ -12,7 +12,7 @@ Cyrene's Ely.by integration uses Authlib Injector as documented by Ely.by. Authl
 
 - Enable the OpenJDK `jvmti` feature in all three version-specific `build.py` configure profiles (and the JDK 25 manual configure helper).
 - Add `java.instrument` to each exported `RUNTIME_MODULES` image.
-- Include the corresponding `libinstrument` native module (`instrument`) in the reviewed Orbis server native module profile so it is audited, linked, exported, and checked with the rest of the runtime. Upstream `libinstrument` also uses `JLI_ManifestIterate`, so the Orbis link table embeds only the reviewed `parse_manifest.o`, `jli_util.o` and zlib objects needed for that API. The platform launcher object is deliberately excluded because its re-exec, access and guard-page paths have no Orbis route. The optional weak HotSpot `collector_func_load` hook is explicitly classified as deferred-unreachable with source evidence in `forte.cpp`; it resolves to zero and is null-guarded when JVM TI is enabled.
+- Include the corresponding `libinstrument` native module (`instrument`) in the reviewed Orbis server native module profile so it is audited, linked, exported, and checked with the rest of the runtime. Upstream `libinstrument` also uses `JLI_ManifestIterate`, so the Orbis link table embeds only the reviewed `parse_manifest.o`, `jli_util.o` and zlib objects needed for that API. The platform launcher object is deliberately excluded because its re-exec, access and guard-page paths have no Orbis route. The optional Forte `collector_func_load` profiler hook is explicitly disabled for `ORBIS` in each port patch: the SDK FSELF linker requires all symbols resolved even when HotSpot's host implementation declares this callback weak. The callback is unrelated to Java agents and no-oping it preserves instrumentation support.
 - Update all affected `versions.lock.json` SHA-256 records.
 - Add a static test that asserts the configure profiles, module images, and native module profile stay aligned, and that every locked export input still matches its SHA-256 record. Existing runtime-image and native-package checks then validate the generated outputs during a hosted build.
 
@@ -26,7 +26,7 @@ This experiment does not yet establish:
 4. that an Authlib Injector premain agent starts successfully under JNI on PS4; or
 5. that Ely.by session authentication and Minecraft launch work on the owner's CUH-1216B.
 
-Do not publish to the rolling `download` release from this branch. The validation fork's workflow is dispatched with `publish=false`; its fork default branch only received a harmless workflow-registration comment so GitHub Actions would list the workflow. Any artifacts are experimental and only establish host build/module evidence. The upstream and default launcher runtime releases remain unchanged.
+Do not publish to the rolling `download` release from this branch. The workflow now supports an explicit `release_tag` for an isolated prerelease while keeping `download` untouched. Artifacts remain experimental and do not establish agent startup, network play, or console support.
 
 Hosted validation history:
 

@@ -18201,3 +18201,9 @@ index 000000000..56a561d08
 +assert {'serialgc', 'parallelgc'} <= set(features), features
 +assert not {'g1gc', 'shenandoahgc', 'zgc'} & set(features), features
 +print('PASS: Orbis target, Linux host tools and Serial/Parallel GC configuration')
+diff --git a/src/hotspot/share/prims/forte.cpp b/src/hotspot/share/prims/forte.cpp
+--- a/src/hotspot/share/prims/forte.cpp
++++ b/src/hotspot/share/prims/forte.cpp
+@@ -681,1 +681,1 @@
+-#if defined(__APPLE__) || defined(_AIX)
++#if defined(__APPLE__) || defined(_AIX) || defined(ORBIS)
