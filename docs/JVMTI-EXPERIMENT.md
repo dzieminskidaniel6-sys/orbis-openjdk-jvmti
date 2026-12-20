@@ -32,7 +32,9 @@ Hosted validation history:
 
 - `50479493949` was cancelled before use because it predated the native link-order fix.
 - `50480448870` compiled JVM TI, `java.instrument` and `libinstrument.so`, but failed the native audit with four unclassified symbols per runtime: `_execve`, `access`, `pthread_attr_setguardsize` from the unnecessary platform launcher object, and the weak optional `collector_func_load` hook. No capability claim was made from this failed build.
-- Current retry: https://github.com/dzieminskidaniel6-sys/orbis-openjdk-jvmti/actions/runs/50482382697 (`publish=false`, source `ddc6747`).
+- `50555307913` built `java.instrument`/`libinstrument` but FSELF rejected the unresolved optional `collector_func_load` symbol; the symbol remained emitted because the initial patch only changed the policy.
+- `50558257545` then failed before compilation because the appended Forte diffs had zero context and did not apply to the pinned source.
+- Current retry: https://github.com/dzieminskidaniel6-sys/orbis-openjdk-jvmti/actions/runs/50558802441 (`publish=false`, source `ef9c0df`), after adding context to each pinned-source patch. Unit tests and exact-base patch-application checks pass locally.
 
 ## Planned validation
 
