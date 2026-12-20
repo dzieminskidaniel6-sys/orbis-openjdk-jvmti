@@ -60,10 +60,15 @@ class InstrumentationConfigurationTests(unittest.TestCase):
         self.assertIn('no call/import', entry['evidence'].lower())
         self.assertIn('src/hotspot/share/prims/forte.cpp', entry['source_globs'])
 
-    def test_only_hash_pinned_src_overlay_may_change_the_accepted_port_tree(self):
+    def test_jvmti_patch_updates_exact_source_tree_hashes(self):
         lock = json.loads((ROOT / 'versions.lock.json').read_text())
-        for version, spec in lock['versions'].items():
-            self.assertEqual(spec.get('source_tree_exceptions'), ['src'], version)
+        expected = {'17': 'a4627083c628544788743aec15a1000adac2fe9f',
+                    '21': 'ec86db3163dab645eda6651adae6ff434c14fbea',
+                    '25': 'ba89cb8c09192b7616bae2ec3b3ea1d766924351'}
+        for version, tree in expected.items():
+            spec = lock['versions'][version]
+            self.assertNotIn('source_tree_exceptions', spec)
+            self.assertEqual(spec['expected_source_tree']['src'], tree)
             self.assertTrue(spec['patches'], version)
             for patch in spec['patches']:
                 self.assertEqual(hashlib.sha256((ROOT / patch['file']).read_bytes()).hexdigest(), patch['sha256'])

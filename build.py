@@ -59,15 +59,10 @@ def prepare(version, seed):
         run(['git', 'apply', '--check', '--index', '--whitespace=nowarn', ROOT / patch['file']], source)
         run(['git', 'apply', '--index', '--whitespace=nowarn', ROOT / patch['file']], source)
     tree = run(['git', 'write-tree', '--missing-ok'], source, True).strip()
-    source_tree_exceptions = set(spec.get('source_tree_exceptions', []))
-    if not source_tree_exceptions <= {'src'}:
-        raise ValueError(f'Unsupported source tree exception for JDK {version}: {sorted(source_tree_exceptions)}')
     for name, expected in spec['expected_source_tree'].items():
         actual = run(['git', 'rev-parse', tree + ':' + name], source, True).strip()
-        if actual != expected and name not in source_tree_exceptions:
+        if actual != expected:
             raise RuntimeError('Reconstructed source differs from the accepted port: ' + name)
-    if source_tree_exceptions and not spec.get('patches'):
-        raise ValueError('Source tree exceptions require hash-pinned patches')
     for name, item in spec['export_files'].items():
         target = source / name
         target.parent.mkdir(parents=True, exist_ok=True)

@@ -350,13 +350,10 @@
         }
       },
       "expected_source_tree": {
-        "src": "5bf71f460c39e3b139806d928f076647844caec7",
+        "src": "a4627083c628544788743aec15a1000adac2fe9f",
         "make": "a3be628297f6aef94ef077a5c2df5b866ba90119",
         "test": "c4dafb1cd22c60f50a14c3ff85c0ffc0df1db99a"
-      },
-      "source_tree_exceptions": [
-        "src"
-      ]
+      }
     },
     "21": {
       "url": "https://github.com/battleblow/jdk21u.git",
@@ -715,13 +712,10 @@
         }
       },
       "expected_source_tree": {
-        "src": "d5d6a86966bf06ae87d42850f4845f8063907b41",
+        "src": "ec86db3163dab645eda6651adae6ff434c14fbea",
         "make": "f067ecb531327626f8891d961ec66236e3c5ead2",
         "test": "601868a4a2bf008c977abd71ca8031ee316f187f"
-      },
-      "source_tree_exceptions": [
-        "src"
-      ]
+      }
     },
     "25": {
       "url": "https://github.com/battleblow/jdk25u.git",
@@ -1084,13 +1078,10 @@
         }
       },
       "expected_source_tree": {
-        "src": "f60852a26acb2af27730ea74d20d152ff6565c20",
+        "src": "ba89cb8c09192b7616bae2ec3b3ea1d766924351",
         "make": "568c05fafa7654dcdc8dc2f17d4bd0fc00a59038",
         "test": "5e0081dc8372d5c1dcf9c44ff65cf6e43268a81d"
-      },
-      "source_tree_exceptions": [
-        "src"
-      ]
+      }
     }
   }
 }
